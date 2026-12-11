@@ -27,6 +27,17 @@
 
 Corrigez vos problèmes de sécurité facilement et rapidement.
 
+### Installation de modules sur une instance fermée
+
+Quand le fichier `installmodules.lock` ferme l'installation de modules, DoliSecu permet à une personne nommée de l'ouvrir **une heure**, avec le code à 6 chiffres de son application d'authentification. Le fichier reste en place : personne d'autre ne peut installer.
+
+1. Sur le serveur, créer la clé de la personne : `php htdocs/custom/dolisecu/scripts/module_deployer_key.php <login> "<nom du Dolibarr>"`
+2. Ajouter à `conf.php` la ligne affichée, et l'adresse à prévenir : `$dolisecu_module_alert_email = 'securite@exemple.fr';`
+3. Faire lire le QR code à la personne avec son application d'authentification.
+4. Elle ouvre l'installation depuis « Déployer/Installer un module externe », ou depuis l'onglet « Installation de modules » de la configuration de DoliSecu.
+
+La personne doit être administratrice de ce Dolibarr. Avant chaque installation, la version en place du module est sauvegardée dans `documents/admin/dolisecu_modules` (les 5 dernières). Un module suivi par git ne peut pas être remplacé. Pour retirer l'accès, retirer la ligne de `conf.php`.
+
 ## Traductions
 
 - Français
