@@ -43,6 +43,11 @@ function dolisecuAdminPrepareHead(): array
     $head[$h][2] = 'settings';
     $h++;
 
+    $head[$h][0] = dol_buildpath('dolisecu/admin/moduledeployment.php', 1);
+    $head[$h][1] = '<i class="fas fa-puzzle-piece pictofixedwidth"></i>' . $langs->trans('DoliSecuModuleDeployment');
+    $head[$h][2] = 'moduledeployment';
+    $h++;
+
     $head[$h][0] = dol_buildpath('dolisecu/admin/about.php', 1);
     $head[$h][1] = '<i class="fab fa-readme pictofixedwidth"></i>' . $langs->trans('About');
     $head[$h][2] = 'about';

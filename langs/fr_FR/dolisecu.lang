@@ -46,6 +46,46 @@ DoliSecuUrlLoginAllowedLoginsHelp = Pour ces comptes uniquement, le captcha n'es
 DoliSecuUrlLoginPostMethodWarning = La constante MAIN_AUTHENTICATION_POST_METHOD vaut 2 dans conf.php : le cœur de Dolibarr ignore les identifiants passés dans l'URL avant même ce réglage. La liste blanche restera sans effet tant que cette constante n'est pas retirée (ou remise à 3).
 
 #
+# Module installation - Installation de modules
+#
+
+# Page
+DoliSecuModuleDeployment            = Installation de modules
+DoliSecuModuleDeploymentDesc        = L'installation de modules est fermée sur ce Dolibarr. Une personne désignée peut l'ouvrir pendant une heure avec le code de son application d'authentification.
+DoliSecuModuleDeploymentNotLocked   = L'installation de modules n'est pas fermée sur ce Dolibarr : il n'y a rien à ouvrir.
+DoliSecuModuleDeploymentNotAllowed  = Votre compte n'est pas autorisé à ouvrir l'installation de modules. Demandez à votre prestataire.
+DoliSecuModuleDeploymentCode        = Code à 6 chiffres
+DoliSecuModuleDeploymentOpen        = Ouvrir pendant une heure
+DoliSecuModuleDeploymentOpened      = L'installation de modules est ouverte pour vous pendant une heure.
+DoliSecuModuleDeploymentOpenUntil   = L'installation de modules est ouverte pour vous jusqu'à %s.
+DoliSecuModuleDeploymentInstall     = Installer un module
+DoliSecuModuleDeploymentClose       = Fermer maintenant
+DoliSecuModuleDeploymentClosed      = L'installation de modules est refermée.
+DoliSecuModuleDeploymentHowTo       = L'installation de modules est fermée sur ce Dolibarr. <a href="%s">L'ouvrir pendant une heure avec mon code</a>
+
+# Refusal - Refus
+DoliSecuModuleDeploymentWrongCode    = Code faux ou déjà utilisé.
+DoliSecuModuleDeploymentTooManyCodes = Trop de codes faux. Réessayez dans %s minutes.
+DoliSecuModuleDeploymentBadName      = Nom d'archive incorrect : %s. Le nom attendu est module_nom-1.2.3.zip.
+DoliSecuModuleDeploymentBadPackage   = L'archive %s ne peut pas être lue, ou contient plusieurs modules.
+DoliSecuModuleDeploymentManaged      = Le module %s est tenu à jour par votre prestataire : il ne s'installe pas d'ici.
+DoliSecuModuleDeploymentNoArchive    = La version en place du module %s n'a pas pu être sauvegardée : rien n'a été installé.
+
+# History - Historique
+DoliSecuModuleDeploymentHistory       = Dernières opérations
+DoliSecuModuleDeploymentStatusOpen    = Ouverture
+DoliSecuModuleDeploymentStatusClose   = Fermeture
+DoliSecuModuleDeploymentStatusCode    = Code refusé
+DoliSecuModuleDeploymentStatusInstall = Installation
+DoliSecuModuleDeploymentStatusRefused = Installation refusée
+
+# Alert - Alerte
+DoliSecuModuleDeploymentAlertOpen    = Installation de modules ouverte
+DoliSecuModuleDeploymentAlertInstall = Installation du module %s
+DoliSecuModuleDeploymentAlertCodes   = Installation de modules : plusieurs codes faux
+DoliSecuModuleDeploymentAlertMessage = %s\n\nCompte : %s\nAdresse IP : %s\nDolibarr : %s
+
+#
 # DoliSecu
 #
 
