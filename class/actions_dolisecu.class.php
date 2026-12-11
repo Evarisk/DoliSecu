@@ -21,6 +21,8 @@
  * \brief   DoliSecu hook overload.
  */
 
+require_once __DIR__ . '/dolisecumoduledeployment.class.php';
+
 /**
  * Class ActionsDolisecu
  */
@@ -134,7 +136,94 @@ class ActionsDolisecu
             $this->db->query('DELETE FROM ' . MAIN_DB_PREFIX . "dolisecu_login_attempt WHERE login = '" . $this->db->escape($username) . "'");
         }
 
+        // The page asked for is displayed right after the login, without going through updateSession.
+        $this->refuseModuleBuilder();
+
         return 0;
+    }
+
+    /**
+     * Run on every page of a logged user
+     *
+     * @param  array<string,mixed> $parameters Hook metadata (context, etc...)
+     * @param  object|null         $object     Current user
+     * @param  string              $action     Current action
+     * @param  HookManager         $hookmanager Hook manager
+     * @return int                             0
+     */
+    public function updateSession(array $parameters, $object, string &$action, HookManager $hookmanager): int
+    {
+        $this->refuseModuleBuilder();
+
+        return 0;
+    }
+
+    /**
+     * Let a named user install a module despite installmodules.lock, while their opening lasts
+     *
+     * @param  array<string,mixed> $parameters Hook metadata (context, etc...)
+     * @param  object|null         $object     Unused
+     * @param  string              $action     Current action
+     * @param  HookManager         $hookmanager Hook manager
+     * @return int                             0 to go on
+     */
+    public function doActions(array $parameters, $object, string &$action, HookManager $hookmanager): int
+    {
+        global $allowonlineinstall, $conf, $langs, $user;
+
+        if (!in_array('adminmodules', explode(':', (string) ($parameters['context'] ?? ''))) || !DoliSecuModuleDeployment::isLocked()) {
+            return 0;
+        }
+
+        // Not one of the named people: Dolibarr refuses, as usual.
+        if (DoliSecuModuleDeployment::getKey($user) === '') {
+            return 0;
+        }
+
+        $langs->load('dolisecu@dolisecu');
+        $deployment = new DoliSecuModuleDeployment($this->db);
+        $windowEnd  = $deployment->getWindowEnd($user);
+        $url        = dol_buildpath('/dolisecu/admin/moduledeployment.php', 1);
+
+        if ($windowEnd <= 0) {
+            // In memory only: replaces the message of Dolibarr with the way to open the installation.
+            $conf->global->MAIN_MESSAGE_INSTALL_MODULES_DISABLED_CONTACT_US = $langs->transnoentitiesnoconv('DoliSecuModuleDeploymentHowTo', $url);
+            return 0;
+        }
+
+        // Variable of admin/modules.php, set from installmodules.lock just before this hook.
+        $allowonlineinstall = true;
+
+        if ($action == 'install' && $deployment->prepareInstall($user, (array) ($_FILES['fileinstall'] ?? [])) < 0) {
+            $action = '';
+            setEventMessages($deployment->error, [], 'errors');
+        } elseif ($action != 'install' && GETPOST('mode', 'alpha') == 'deploy') {
+            setEventMessages($langs->trans('DoliSecuModuleDeploymentOpenUntil', dol_print_date($windowEnd, 'hour', 'tzuserrel')) . ' <a href="' . $url . '">' . $langs->trans('DoliSecuModuleDeploymentClose') . '</a>', [], 'warnings');
+        }
+
+        return 0;
+    }
+
+    /**
+     * Close the module builder wherever the module installation is closed
+     *
+     * @return void
+     */
+    private function refuseModuleBuilder(): void
+    {
+        global $langs;
+
+        $builder = (string) realpath(DOL_DOCUMENT_ROOT . '/modulebuilder');
+        $script  = (string) realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? ''));
+        if ($builder === '' || strpos($script, $builder . DIRECTORY_SEPARATOR) !== 0 || !DoliSecuModuleDeployment::isLocked()) {
+            return;
+        }
+
+        // Too early in the page for the functions that display it, and for the language of the user.
+        $langs->load('admin');
+        http_response_code(403);
+        print dol_escape_htmltag($langs->transnoentitiesnoconv('InstallModuleFromWebHasBeenDisabledByFile', 'installmodules.lock'));
+        exit;
     }
 
     /**

@@ -113,7 +113,9 @@ class modDoliSecu extends DolibarrModules
             // Set here all hooks context managed by module. To find available hook context, make a "grep -r '>initHooks(' *" on source code). You can also set hook context to 'all'
             // login : beforeLoginAuthentication (blocage temporaire, formulaire impose avec le captcha),
             // afterLoginFailed (enregistre l'echec), afterLogin (efface les echecs du compte)
-            'hooks' => ['login'],
+            // adminmodules : doActions (ouvre l'installation de modules a une personne nommee)
+            // main : updateSession (le generateur de modules suit le verrou d'installation)
+            'hooks' => ['login', 'main', 'adminmodules'],
             // Set this to 1 if features of module are opened to external users
             'moduleforexternal' => 0,
         ];

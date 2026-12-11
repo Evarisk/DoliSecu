@@ -34,7 +34,7 @@ concurrency:
     cancel-in-progress: true
 
 jobs:
-    # Deux verifications qui ne demandent que PHP : elles tournent seules, sans avoir a
+    # Trois verifications qui ne demandent que PHP : elles tournent seules, sans avoir a
     # cloner le coeur Dolibarr ni le socle, et rendent leur verdict en quelques secondes.
     lint:
         name: PHP lint et parite des langues
@@ -67,6 +67,10 @@ jobs:
             # la fuite touche tous les modules qui traduisent la meme cle generique.
             - name: Parite fr_FR / en_US
               run: php dev/ci/lang-parity.php
+
+            # Des codes justes refuses fermeraient l'installation de modules a tout le monde.
+            - name: Codes a usage unique
+              run: php dev/ci/totp.php
 
     phpstan:
         name: PHPStan
