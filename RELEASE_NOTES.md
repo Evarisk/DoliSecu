@@ -1,20 +1,36 @@
-# [DoliSecu] [23.1.0] - Connexion par URL pour comptes autorisés
+# [DoliSecu] [23.2.0] - Installation de modules ouverte une heure, sur code
 
-Description : Cette version permet d'autoriser quelques comptes nommés à se connecter directement par un lien contenant les identifiants, même lorsque le captcha est activé, sans affaiblir la sécurité des autres utilisateurs.
-
-**Cette version demande Saturne 23.6.0 ou supérieur.**
+Description : Sur un Dolibarr où l'installation de modules est fermée par sécurité, une personne désignée peut désormais l'ouvrir elle-même pendant une heure, avec un code sur son téléphone.
 
 ## Nouvelles fonctionnalités et innovations
 
-### Connexion
+### Installation de modules
 
-* Nouveau réglage « Connexion par identifiants dans l'URL » : un sélecteur d'utilisateurs désigne les comptes autorisés à se connecter par un lien du type index.php?username=...&password=..., même quand le captcha est activé. Idéal pour les instances de démonstration.
-* Pour tous les autres comptes, le captcha et le verrouillage anti-brute-force restent exigés ; ce verrouillage continue d'ailleurs de protéger aussi les comptes de la liste.
+* Nouvel onglet « Installation de modules » dans la configuration de DoliSecu : la personne désignée saisit le code à 6 chiffres de son application d'authentification, et l'installation s'ouvre pour elle seule.
+
+![Saisie du code](https://raw.githubusercontent.com/nicolas-eoxia/DoliSecu/refs/heads/assets/release-23.2.0/1-code.png)
+
+* L'installation se referme au bout d'une heure, ou tout de suite avec « Fermer maintenant ». Personne d'autre ne peut installer de module pendant ce temps, pas même un autre administrateur.
+
+![Installation ouverte](https://raw.githubusercontent.com/nicolas-eoxia/DoliSecu/refs/heads/assets/release-23.2.0/2-ouverte.png)
+
+* Avant chaque installation, la version en place du module est sauvegardée : les cinq dernières sont gardées.
+* Chaque ouverture, chaque refus et chaque installation est noté dans l'historique. Un mail d'alerte peut aussi être envoyé.
+* Les personnes autorisées sont désignées sur le serveur, dans `conf.php` : le mode d'emploi est dans le README.
+
+## Améliorations & corrections
+
+### Sécurité
+
+* Le générateur de modules est fermé sur les Dolibarr où l'installation de modules est fermée.
 
 ## Testez les nouveautés maintenant
 
-**Allez tester la connexion par URL sur la démo : https://demodoli.digirisk.com**
+**Retrouvez DoliSecu sur la démo : https://demodoli.digirisk.com/**
 
-## Comparaison des versions [23.0.0](https://github.com/Evarisk/DoliSecu/compare/23.0.0...23.1.0) et 23.1.0
+## Comparaison des versions [23.1.0](https://github.com/Evarisk/DoliSecu/compare/23.1.0...23.2.0) et 23.2.0
 
-* [#38] [Security] feat: liste blanche d'utilisateurs autorisés à se connecter par URL malgré le captcha [`ec659d01`](https://github.com/Evarisk/DoliSecu/commit/ec659d01)
+* [#48] [Security] feat: ouvrir l'installation de modules une heure à une personne nommée [`af421554`](https://github.com/Evarisk/DoliSecu/commit/af421554)
+* [#46] [CI] ci: actions GitHub en Node 24 (checkout@v7, cache@v6) [`a94f8e6b`](https://github.com/Evarisk/DoliSecu/commit/a94f8e6b)
+* [#44] [CI] ci: retrait du workflow Generate Auto Changelog [`ea527283`](https://github.com/Evarisk/DoliSecu/commit/ea527283)
+* [#42] [CI] ci: ajouter le workflow release.yml (Release + zip au tag) [`e10302fc`](https://github.com/Evarisk/DoliSecu/commit/e10302fc)
