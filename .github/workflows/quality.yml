@@ -181,3 +181,12 @@ jobs:
             - name: Run PHPStan
               working-directory: htdocs/custom/dolisecu
               run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G --error-format=github
+
+            # Dolibarr 24 refuse en 403 tout formulaire POST, et presque toute adresse portant une
+            # action, sans jeton CSRF : rien dans le journal PHP, l'oubli ne se voit qu'a l'usage.
+            # Le controle vit dans Saturne. Page publique ou jeton ajoute ailleurs : poser
+            # « csrf-exempt: <raison> » sur la ligne ou juste au-dessus, la raison est obligatoire.
+            - name: Jeton CSRF
+              if: ${{ !cancelled() }}
+              working-directory: htdocs/custom/dolisecu
+              run: php ../saturne/dev/ci/csrf-token.php --module=.
